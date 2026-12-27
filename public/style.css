@@ -24,7 +24,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
 .form-sub { font-size:13px; color:#64748b; margin-bottom:24px; }
 .field { margin-bottom:18px; }
 .field label { display:block; font-size:12px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
-.field input { width:100%; padding:12px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:14px; color:#1e293b; outline:none; transition:border .2s; }
+.field input { width:100%; padding:12px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:16px; color:#1e293b; outline:none; transition:border .2s; }
 .field input:focus { border-color:#7B5EA7; }
 .pills { display:flex; gap:8px; flex-wrap:wrap; }
 .pill-btn { padding:8px 16px; border:1.5px solid #e2e8f0; border-radius:20px; font-size:13px; color:#475569; background:#fff; cursor:pointer; transition:all .15s; font-weight:500; }
