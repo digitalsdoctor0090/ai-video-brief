@@ -1,0 +1,26 @@
+{
+  "tr": {
+    "platform": "reels", "framework": "Hook → Problem → Solution → CTA", "title": "Çamurdan sofraya: Kuzine Seramik (örnek marka)", "duration": "20 sn",
+    "hookMain": "Bu kupa üç hafta önce bir avuç çamurdu.", "hookAlt": "Kahveni hâlâ herkesin kupasından mı içiyorsun?",
+    "scenes": [
+      { "visual": "Extreme close-up of wet terracotta clay spinning slowly on a pottery wheel, warm natural window light, static locked camera, calm and tactile mood, cinematic shallow depth of field, cream and terracotta tones", "voice": "Bu kupa üç hafta önce bir avuç çamurdu.", "duration": "5s" },
+      { "visual": "Medium shot of a shelf with identical plain white factory mugs in rows, cold flat studio light, slow push-in, dull and repetitive mood, clean minimal style, muted grey background", "voice": "Raflardaki kupaların çoğu birbirinin aynısı.", "duration": "5s" },
+      { "visual": "Close-up of a hand-thrown speckled ceramic mug on a wooden table with steam rising from coffee, golden hour side light, smooth tracking camera, warm and inviting mood, cinematic style, terracotta brand colors", "voice": "Bunun ise bir eşi daha yok.", "duration": "5s" },
+      { "visual": "Overhead shot of three different handmade mugs arranged on linen cloth, soft diffused daylight, static camera, bright and welcoming mood, clean minimal style, logo card in cream and terracotta", "voice": "Kendininkini sitemizden seç.", "duration": "5s" }
+    ],
+    "ctaMain": "Kupanı bugün seç", "ctaAlt": "Atölyedeki yeni parçalara bak",
+    "fullVoice": "Bu kupa üç hafta önce bir avuç çamurdu. Raflardaki kupaların çoğu birbirinin aynısı. Bunun ise bir eşi daha yok. Kendininkini sitemizden seç."
+  },
+  "en": {
+    "platform": "reels", "framework": "Hook → Problem → Solution → CTA", "title": "From clay to table: Kuzine Ceramics (sample brand)", "duration": "20 sec",
+    "hookMain": "Three weeks ago, this mug was a handful of clay.", "hookAlt": "Still drinking coffee from everyone else's mug?",
+    "scenes": [
+      { "visual": "Extreme close-up of wet terracotta clay spinning slowly on a pottery wheel, warm natural window light, static locked camera, calm and tactile mood, cinematic shallow depth of field, cream and terracotta tones", "voice": "Three weeks ago, this mug was a handful of clay.", "duration": "5s" },
+      { "visual": "Medium shot of a shelf with identical plain white factory mugs in rows, cold flat studio light, slow push-in, dull and repetitive mood, clean minimal style, muted grey background", "voice": "Most mugs on the shelf look the same.", "duration": "5s" },
+      { "visual": "Close-up of a hand-thrown speckled ceramic mug on a wooden table with steam rising from coffee, golden hour side light, smooth tracking camera, warm and inviting mood, cinematic style, terracotta brand colors", "voice": "There is only one of this.", "duration": "5s" },
+      { "visual": "Overhead shot of three different handmade mugs arranged on linen cloth, soft diffused daylight, static camera, bright and welcoming mood, clean minimal style, logo card in cream and terracotta", "voice": "Pick yours on our site.", "duration": "5s" }
+    ],
+    "ctaMain": "Pick your mug today", "ctaAlt": "See what's new in the studio",
+    "fullVoice": "Three weeks ago, this mug was a handful of clay. Most mugs on the shelf look the same. There is only one of this. Pick yours on our site."
+  }
+}
