@@ -59,7 +59,9 @@
   }
 
   function mainAndAlt(className, main, alt) {
-    return el('div', className, el('p', '', copyButton(main), main), el('small', '', copyButton(alt), `${T.alt} ${alt}`));
+    return el('div', className,
+      el('div', 'copy-row', el('p', '', main), copyButton(main)),
+      el('div', 'copy-row', el('small', '', `${T.alt} ${alt}`), copyButton(alt)));
   }
 
   function renderScript(s) {
