@@ -30,7 +30,7 @@ a:hover,.tx:hover{text-decoration:underline;text-underline-offset:3px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 0;min-height:60px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.045em;color:var(--ink)}.logo:hover{text-decoration:none}
 .lang{display:inline-flex;background:var(--surface);border-radius:26px;padding:4px;font-size:13px}
-.lang a{min-width:44px;min-height:36px;display:grid;place-items:center;border-radius:18px;color:var(--t2)}.lang a:hover{text-decoration:none}
+.lang a{min-width:44px;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px;color:var(--t2)}.lang a:hover{text-decoration:none}
 .lang a[aria-current]{background:var(--ink);color:#fff}
 .back svg{width:11px;height:18px}
 .back{display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
@@ -66,28 +66,29 @@ main{display:block;padding:14px 20px 40px}
 .yol{display:block;margin-top:9px;max-width:100%}
 
 .ring{position:relative;display:inline-block;flex:none;line-height:0}.ring svg{display:block;width:100%;height:100%}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.03em;line-height:1}
 .r24{width:26px;height:26px}.r46{width:46px;height:46px}.r46 b{font-size:14px}.r84{width:84px;height:84px}.r84 b{font-size:25px}.r92{width:92px;height:92px}.r92 b{font-size:29px}
 
 /* Halkalı giriş: arananlar bulanık, halkanın içi net */
 .sahne{position:relative;height:372px;margin:0 -20px;overflow:hidden;isolation:isolate}
-.sahne .d{position:absolute;left:50%;top:50%;width:262px;height:262px;transform:translate(-50%,-50%);border:11px solid var(--ring);border-radius:50%;background:#fff;color:#12153d;display:grid;place-items:center;text-align:center;font-size:25px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
+.sahne .d{position:absolute;left:50%;top:50%;width:262px;height:262px;transform:translate(-50%,-50%);border:11px solid var(--ring);border-radius:50%;background:#fff;color:#12153d;display:flex;align-items:center;justify-content:center;text-align:center;font-size:25px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
 .sahne .d.ic{background:#f0eeff url(/ic.webp) center/cover}
 .sahne i{position:absolute;z-index:-1;font-style:normal;white-space:nowrap;color:var(--blur);font-size:23px;font-weight:700;letter-spacing:-.02em;filter:blur(2.5px)}
 .sahne .a{left:7%;top:8px}.sahne .b{right:6%;top:46px}.sahne .c{left:4%;bottom:42px}.sahne .e{right:7%;bottom:8px}
 .don{position:relative;width:214px;height:214px;margin:24px auto}
 .don svg{display:block;width:100%;height:100%;animation:don 1.6s linear infinite}
-.don b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
+.don b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
 @keyframes don{to{transform:rotate(360deg)}}
 .belir{animation:belir .25s ease-out}@keyframes belir{from{opacity:0;transform:translateY(8px)}}
 .fikir{display:flex;gap:16px;padding:14px 0}.fikir+.fikir{border-top:1px solid var(--line)}.fikir:last-child{padding-bottom:0}
-.kare{flex:none;width:76px;height:104px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
-.kare b{width:44px;height:44px;border-radius:50%;background:#fff;color:#12153d;display:grid;place-items:center;font-size:19px;font-weight:800}
+.kare{flex:none;width:76px;height:104px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kare b{width:44px;height:44px;border-radius:50%;background:#fff;color:#12153d;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
 .k0{background:#5b4fc4}.k1{background:#cf0f59}.k2{background:#f2b632}.k3{background:#d5cffa}
 .gece{margin:26px -20px -40px;padding:20px 20px 34px}
 .gece .sahne{height:336px}.gece .sahne .d{width:244px;height:244px;font-size:27px}
 .yan{display:none}
 
+.iki>div+div>.card:first-child{margin-top:14px}
 @media(min-width:900px){
   h1{font-size:42px}.top{padding:26px 60px 0}main{padding:20px 60px 60px;max-width:1360px;margin:0 auto}
   .giris{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:center;gap:20px;min-height:min(720px,calc(100vh - 110px))}
@@ -101,7 +102,7 @@ main{display:block;padding:14px 20px 40px}
   .bekle{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1180px;margin:40px auto;gap:60px}.bekle .ctr{text-align:left}
   .don{width:420px;height:420px}.don b{font-size:40px}
   .dar{max-width:560px;margin:20px auto 0}
-  .iki{display:grid;gap:40px;align-items:start}.iki.au{grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:50px}.iki.br{grid-template-columns:minmax(0,800px) minmax(0,440px)}
+  .iki{display:grid;gap:40px;align-items:start}.iki>div+div>.card:first-child{margin-top:0}.iki.au{grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:50px}.iki.br{grid-template-columns:minmax(0,800px) minmax(0,440px)}
   .card{padding:22px 24px}.sahneler{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.sahneler .fikir+.fikir{border-top:0}
   .gece{position:sticky;top:24px;margin:0;border-radius:24px;padding:10px 30px 26px}.gece .sahne{height:350px;margin:0 -30px}.gece .sahne .d{width:256px;height:256px;font-size:28px}.gece h1{font-size:28px}
 }
