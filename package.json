@@ -1,8 +1,9 @@
 {
   "name": "ai-video-brief",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0"
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
   }
 }
