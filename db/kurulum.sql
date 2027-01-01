@@ -20,6 +20,9 @@ create table if not exists public.arac_basvurulari (
   sonuc jsonb,
   kullanim jsonb
 );
+-- kaynak: senaryo bir testten geldiyse o testin numarası. kapi_at: senaryoyla Seekerz'e davet istendiği an.
+alter table public.arac_basvurulari add column if not exists kaynak uuid;
+alter table public.arac_basvurulari add column if not exists kapi_at timestamptz;
 create index if not exists arac_basvurulari_gun on public.arac_basvurulari (tool, created_at desc);
 
 -- Sınırları buradan değiştirebilirsin: Table Editor > arac_ayarlari.
@@ -34,6 +37,15 @@ create table if not exists public.arac_ayarlari (
 alter table public.arac_basvurulari enable row level security;
 alter table public.arac_ayarlari enable row level security;
 revoke all on public.arac_basvurulari, public.arac_ayarlari from public, anon, authenticated;
+-- Seekerz sitesi senaryoyu davet isteğine ekler ve e-posta izinlerini listeler; bunun için yalnızca okur ve kapi_at yazar.
+grant select, update (kapi_at) on public.arac_basvurulari to service_role;
+-- Araçtan gelen e-posta izinleri de sitenin izin listesinde işaretlenebilsin.
+do $$ begin
+  if to_regclass('public.iys_records') is not null then
+    alter table public.iys_records drop constraint if exists iys_records_src_check;
+    alter table public.iys_records add constraint iys_records_src_check check (src in ('door', 'lead', 'account', 'tool'));
+  end if;
+end $$;
 
 create or replace function public.arac_baslat(p_token text, p_kayit jsonb)
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -44,10 +56,21 @@ declare
   v_kisi_tum int;
   v_gun int;
   v_id uuid;
+  v_kaynak uuid := (p_kayit->>'from')::uuid;
+  v_ad text := p_kayit->>'name';
+  v_mail text := p_kayit->>'email';
+  v_fikir jsonb;
 begin
   select * into a from public.arac_ayarlari where id = 1;
   if a.token_hash is null or p_token is null or sha256(convert_to(p_token, 'UTF8')) <> a.token_hash then
     raise exception 'yetkisiz' using errcode = '42501';
+  end if;
+
+  -- Testten gelen: ad, e-posta ve ilk fikir son 24 saatteki tamamlanmış testin kaydından alınır.
+  if v_kaynak is not null then
+    select name, email, sonuc->'fikirler'->0 into v_ad, v_mail, v_fikir from public.arac_basvurulari
+      where id = v_kaynak and tool = 'audit' and durum = 'tamam' and created_at > now() - interval '24 hours';
+    if not found then return jsonb_build_object('yok', true); end if;
   end if;
 
   -- Aynı anda gelen istekler sınırı aşamasın.
@@ -61,19 +84,19 @@ begin
   select count(*) filter (where durum in ('basladi', 'tamam')), count(*) into v_kisi, v_kisi_tum
     from public.arac_basvurulari
     where tool = v_tool and created_at > now() - interval '24 hours'
-      and (ip_hash = p_kayit->>'ip_hash' or email = p_kayit->>'email');
+      and (ip_hash = p_kayit->>'ip_hash' or email = v_mail);
   if v_kisi >= a.kisi_gunluk or v_kisi_tum >= a.kisi_gunluk * 2 then
     return jsonb_build_object('limit', 'kisi');
   end if;
 
   insert into public.arac_basvurulari
-    (tool, name, email, link, domain, lang, eposta_izni, eposta_izni_metni, options, ip_hash)
+    (tool, name, email, link, domain, lang, eposta_izni, eposta_izni_metni, options, ip_hash, kaynak)
   values
-    (v_tool, p_kayit->>'name', p_kayit->>'email', p_kayit->>'link', p_kayit->>'domain',
+    (v_tool, v_ad, v_mail, p_kayit->>'link', p_kayit->>'domain',
      coalesce(p_kayit->>'lang', 'tr'), coalesce((p_kayit->>'consent')::boolean, false),
-     p_kayit->>'consent_text', coalesce(p_kayit->'options', '{}'), p_kayit->>'ip_hash')
+     p_kayit->>'consent_text', coalesce(p_kayit->'options', '{}'), p_kayit->>'ip_hash', v_kaynak)
   returning id into v_id;
-  return jsonb_build_object('id', v_id);
+  return jsonb_build_object('id', v_id, 'fikir', v_fikir);
 end $$;
 
 create or replace function public.arac_bitir(p_token text, p_id uuid, p_durum text, p_sonuc jsonb, p_kullanim jsonb)

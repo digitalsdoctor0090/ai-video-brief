@@ -1,0 +1,15 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Örnek Termos", "platform": "reels", "stuck": "leave",
+    "hookMain": "Kahven kaçıncı toplantıda soğuyor?",
+    "hookAlt": "Sabah yedide koy, öğlen sıcak iç.",
+    "scenes": [
+      { "seconds": 5, "voice": "Kahveni sabah yedide koydun.", "visual": "Close-up of hot coffee poured into a matte steel thermos on a kitchen counter, early window light, slow push-in, calm mood, vertical cinematic framing, brand navy band on the thermos." },
+      { "seconds": 5, "voice": "Toplantı uzadı, kupadaki kahve soğudu.", "visual": "Medium shot of a cold coffee mug left on a busy meeting table, papers and laptops around it, flat office light, slow push-in, tired mood, vertical framing." },
+      { "seconds": 5, "voice": "Öğlen kapağı açtın, hâlâ sıcak.", "visual": "Extreme close-up of the thermos lid opening at noon, soft steam rising in side light, static camera, relieved mood, vertical cinematic framing." },
+      { "seconds": 5, "voice": "Örnek Termos. Yarınki kahven için.", "visual": "Wide shot of the thermos standing alone on a tidy desk, brand colours in the background, soft daylight, static camera, clean minimal vertical framing with room for text." }
+    ],
+    "fullVoice": "Kahveni sabah yedide koydun. Toplantı uzadı, kupadaki kahve soğudu. Öğlen kapağı açtın, hâlâ sıcak. Örnek Termos. Yarınki kahven için."
+  }
+}

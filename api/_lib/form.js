@@ -71,6 +71,10 @@ export function readLink(value) {
   return { href: url.href, domain: host.replace(/^www\./, '') };
 }
 
+export function readId(value) {
+  return typeof value === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value) ? value : null;
+}
+
 export function pick(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }

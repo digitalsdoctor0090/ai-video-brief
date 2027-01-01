@@ -1,5 +1,5 @@
 // Ortak akış: denetle, kaydet, sınırı yokla, Claude'a sor, sonucu kaydet.
-import { FormError, assertSameSite, readName, readEmail, readLink, visitorIp } from './form.js';
+import { FormError, assertSameSite, readName, readEmail, readLink, readId, visitorIp } from './form.js';
 import { dbReady, startRun, finishRun } from './db.js';
 import { askClaude } from './claude.js';
 
@@ -25,10 +25,13 @@ export function createHandler({ tool, consentText, readOptions, buildRequest, sh
       const body = req.body && typeof req.body === 'object' ? req.body : {};
       const link = readLink(body.website);
       const options = readOptions(body);
+      // Testten gelen ziyaretçinin adı ve e-postası yeniden sorulmaz, testin kaydından alınır.
+      const from = tool === 'brief' ? readId(body.test) : null;
       form = {
         tool,
-        name: readName(body.name),
-        email: readEmail(body.email),
+        from,
+        name: from ? null : readName(body.name),
+        email: from ? null : readEmail(body.email),
         link: link.href,
         domain: link.domain,
         lang: options.lang,
@@ -52,15 +55,16 @@ export function createHandler({ tool, consentText, readOptions, buildRequest, sh
     let run;
     try {
       run = await startRun(form);
-      if (!run?.id && !run?.limit) throw new Error('beklenmeyen yanıt');
+      if (!run?.id && !run?.limit && !run?.yok) throw new Error('beklenmeyen yanıt');
     } catch (e) {
       console.error(`[${tool}] FORM KAYDEDİLEMEDİ: ${e.message}`);
       return res.status(503).json({ error: 'save' });
     }
+    if (run.yok) return res.status(409).json({ error: 'test' });
     if (run.limit) return res.status(429).json({ error: run.limit === 'gun' ? 'limit_day' : 'limit_person' });
 
     try {
-      const { output, usage } = await askClaude(buildRequest(form));
+      const { output, usage } = await askClaude(buildRequest(form, run.fikir));
       if (output.site_read !== true) {
         await saveResult(tool, run.id, 'okunamadi', null, usage);
         return res.status(422).json({ error: 'unreadable' });

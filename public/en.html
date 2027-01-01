@@ -2,102 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free AI video script | Seekerz</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give us your link, get a video script | Seekerz</title>
+<meta name="description" content="4 scenes made for your product, the voice-over text and visual prompts to paste into AI video tools. Free.">
+<meta property="og:title" content="Give us your link, get a video script | Seekerz">
+<meta property="og:description" content="4 scenes made for your product, the voice-over text and visual prompts to paste into AI video tools. Free.">
+<link rel="canonical" href="https://script.seekerz.app/?lang=en">
+<link rel="alternate" hreflang="tr" href="https://script.seekerz.app/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://script.seekerz.app/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://script.seekerz.app/">
+<meta name="theme-color" content="#f0eeff">
+<link rel="preload" href="/yazi/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/arac.css">
 </head>
 <body>
-<div class="page">
-  <div class="lang"><a href="/" hreflang="tr" lang="tr">Türkçe</a></div>
-
-  <div class="hero">
-    <div class="logo">seeker<span>z</span></div>
-    <div class="hero-tag">AI Video Script</div>
-    <h1>Ready-made <em>AI video script</em><br>for your brand.</h1>
-    <p>Enter your link. AI reads your brand, writes your script.</p>
-    <p class="sample"><a href="/result.html?ornek=en">See a sample script first</a></p>
-  </div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🎬</div>
-      <div class="feature-text">
-        <strong>Scene-by-scene visual prompt</strong>
-        <span>Copy and paste into Veo3, Runway, Kling or Seedance</span>
-      </div>
+<header class="top"><a class="logo" href="https://www.seekerz.app/?lang=en">seekerz</a><div id="sag"></div></header>
+<main id="ekran">
+  <section class="giris">
+    <div class="sahne" aria-hidden="true">
+      <i class="a">find an ad idea</i><i class="b">hook examples</i><i class="c">how to write a script</i><i class="e">veo prompt</i>
+      <div class="d"><span>i don’t know<br>what to film</span></div>
     </div>
-    <div class="feature">
-      <div class="feature-icon">🎤</div>
-      <div class="feature-text">
-        <strong>Voiceover text</strong>
-        <span>Paste into ElevenLabs and let it narrate</span>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">⚡</div>
-      <div class="feature-text">
-        <strong>Hook + alternative hook</strong>
-        <span>Two options to stop the scroll in the first 3 seconds</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="form-card">
-    <div class="form-title">One link is enough.</div>
-    <div class="form-sub">AI analyzes your brand and writes a custom script.</div>
-
-    <form id="briefForm" novalidate>
-      <div class="field">
-        <label for="userName">Your Name</label>
-        <input type="text" id="userName" placeholder="First Last" required aria-describedby="errorMsg">
-      </div>
-
-      <div class="field">
-        <label for="userEmail">Your Email</label>
-        <input type="email" id="userEmail" placeholder="you@example.com" required aria-describedby="errorMsg">
-      </div>
-
-      <div class="field">
-        <label for="websiteUrl">Website or product page link</label>
-        <input type="text" id="websiteUrl" placeholder="https://yourbrand.com/product" required aria-describedby="errorMsg" inputmode="url" autocapitalize="none">
-      </div>
-
-      <div class="field">
-        <label id="platformLabel">Platform</label>
-        <div class="pills" id="platformPills" role="group" aria-labelledby="platformLabel">
-          <button type="button" class="pill-btn active" aria-pressed="true" data-value="reels">TikTok / Reels</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-value="shorts">YouTube Shorts</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-value="meta">Meta Ad</button>
+    <div>
+      <h1>give us your link, we’ll write the script.</h1>
+      <p class="big">4 scenes made for your product, the voice-over text and visual prompts to paste into AI video tools. Free.</p>
+      <form class="m20" novalidate>
+        <div>
+          <label class="fld"><span>Your site or product link</span><input id="link" type="text" inputmode="url" placeholder="yourbrand.com/product" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2000"></label>
+          <button class="btn">write my script</button>
         </div>
-      </div>
-
-      <div class="field">
-        <label id="goalLabel">Goal</label>
-        <div class="pills" id="goalPills" role="group" aria-labelledby="goalLabel">
-          <button type="button" class="pill-btn active" aria-pressed="true" data-value="satis">Increase Sales</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-value="bilinirlik">Brand Awareness</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-value="reklam">Ad</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-value="guven">Build Trust</button>
-        </div>
-      </div>
-
-      <label class="consent">
-        <input type="checkbox" id="consent">
-        <span>I want to receive emails from Seekerz with AI video ideas, news and offers. (Optional)</span>
-      </label>
-      <div class="error-msg" id="errorMsg" role="alert" hidden></div>
-      <button type="submit" class="submit-btn" id="submitBtn">Generate My Script</button>
-      <div class="submit-note">Free. We save your name, email and link to write your script. Only your link and choices are sent to the AI. <a id="kvkk" href="https://www.seekerz.app/kvkk">Privacy notice (Turkish)</a></div>
-    </form>
-
-    <div class="loading" id="loadingState" aria-live="polite" tabindex="-1" hidden>
-      <div class="spinner"></div>
-      <p>Analyzing your brand and generating your script...<br>(This can take a minute or two)</p>
+        <p class="err" role="alert"></p>
+      </form>
+      <p class="ctr m8"><button type="button" class="tx" data-ornek>see a sample script first</button></p>
+      <noscript><p class="m14">This page needs JavaScript turned on in your browser.</p></noscript>
     </div>
-  </div>
-
-</div>
+  </section>
+</main>
 <script src="/config.js"></script>
-<script src="/app.js"></script>
+<script src="/arac.js"></script>
+<script src="/sayfa.js"></script>
 </body>
 </html>

@@ -21,12 +21,12 @@ async function rpc(name, body) {
   return res.json();
 }
 
-// Kişiyi ve isteği kaydeder. Dönen: { id } ya da { limit: 'kisi' | 'gun' }.
-export function startRun({ tool, name, email, link, domain, lang, consent, consentText, options, ip }) {
+// Kişiyi ve isteği kaydeder. Dönen: { id, fikir } ya da { limit: 'kisi' | 'gun' } ya da { yok: true } (from ile gösterilen test bulunamadı).
+export function startRun({ tool, from, name, email, link, domain, lang, consent, consentText, options, ip }) {
   const ipHash = createHash('sha256').update(`${env.TOOL_DB_TOKEN}:${ip}`).digest('hex');
   return rpc('arac_baslat', {
     p_kayit: {
-      tool, name, email, link, domain, lang,
+      tool, from: from ?? null, name, email, link, domain, lang,
       consent, consent_text: consent ? consentText : null,
       options: options || {}, ip_hash: ipHash,
     },

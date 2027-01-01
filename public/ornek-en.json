@@ -1,0 +1,15 @@
+{
+  "id": "ornek",
+  "result": {
+    "marka": "Sample Flask", "platform": "reels", "stuck": "leave",
+    "hookMain": "Which meeting does your coffee go cold in?",
+    "hookAlt": "Pour it at seven. Drink it hot at noon.",
+    "scenes": [
+      { "seconds": 5, "voice": "You poured your coffee at seven.", "visual": "Close-up of hot coffee poured into a matte steel thermos on a kitchen counter, early window light, slow push-in, calm mood, vertical cinematic framing, brand navy band on the thermos." },
+      { "seconds": 5, "voice": "The meeting ran long. The mug went cold.", "visual": "Medium shot of a cold coffee mug left on a busy meeting table, papers and laptops around it, flat office light, slow push-in, tired mood, vertical framing." },
+      { "seconds": 5, "voice": "At noon you opened the lid. Still hot.", "visual": "Extreme close-up of the thermos lid opening at noon, soft steam rising in side light, static camera, relieved mood, vertical cinematic framing." },
+      { "seconds": 5, "voice": "Sample Flask. For tomorrow’s coffee.", "visual": "Wide shot of the thermos standing alone on a tidy desk, brand colours in the background, soft daylight, static camera, clean minimal vertical framing with room for text." }
+    ],
+    "fullVoice": "You poured your coffee at seven. The meeting ran long. The mug went cold. At noon you opened the lid. Still hot. Sample Flask. For tomorrow’s coffee."
+  }
+}
